@@ -1,4 +1,4 @@
-reddit's email system lives primarily in two places, [a lib](https://github.com/reddit/reddit/blob/master/r2/r2/lib/emailer.py) and [a model](https://github.com/reddit/reddit/blob/master/r2/r2/models/mail_queue.py), although as an end-user you'll probably only need the library.
+reddit's email system lives primarily in two places, [a lib](https://github.com/thetrentus/Reddit-Test/blob/master/r2/r2/lib/emailer.py) and [a model](https://github.com/thetrentus/Reddit-Test/blob/master/r2/r2/models/mail_queue.py), although as an end-user you'll probably only need the library.
 
 The entry-point for emails is `emailer.py`'s `_system_email()`.  However, you'll generally want to wrap this in a little bit of logic specific to your particular email use-case.  This is what `verify_email()` does, for instance, for email-verification emails.
 
