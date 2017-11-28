@@ -5,14 +5,14 @@ The reddit install script is a bash script designed for use on Ubuntu Linux. It 
 2. Run the script. (It doesn't need to be invoked as root, but it'll ask for `sudo` as it runs)
 
 ```bash
-$ wget https://raw.github.com/reddit/reddit/master/install-reddit.sh
+$ wget https://raw.github.com/thetrentus/Reddit-Test/master/install-reddit.sh
 $ chmod +x install-reddit.sh
 $ sudo ./install-reddit.sh
 ```
 
 _Read the instructions that this script prints_, making sure that the pre-defined environmental variables are set properly.  
 
-This script will download the installer and config from [the reddit github repository](https://github.com/reddit/reddit/tree/master/install).  The downloaded config (`install/install.cfg`) and the main installer script (`install/reddit.sh`) that come with running that command have got some helpful information that can prevent common issues. 
+This script will download the installer and config from [the reddit github repository](https://github.com/thetrentus/Reddit-Test/tree/master/install).  The downloaded config (`install/install.cfg`) and the main installer script (`install/reddit.sh`) that come with running that command have got some helpful information that can prevent common issues. 
 
 Reddit is now available and listening on port 80.  Resolving to the appropriate domain name is beyond the scope of this document, but the easiest thing is probably editing `/etc/hosts` on the host machine.  If you used the default domain and have name resolution working correctly, try going to http://reddit.local/
 
