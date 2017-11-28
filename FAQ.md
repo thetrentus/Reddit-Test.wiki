@@ -12,7 +12,7 @@ Our anti-cheating/spam code is not public. In the source itself, anything under 
 
 ### Automated Install Script for Ubuntu 12.04:  `nc: connect to localhost port 9160 (tcp) failed: Connection refused`
 
-Cassandra has failed to start. On Ubuntu 12.04 using [the automated installation script](https://github.com/reddit/reddit/wiki/reddit-install-script-for-Ubuntu) this is due to an inadequate stack size in OpenJDK for Cassandra. Confirm by running `cassandra -f`. If you get `The stack size specified is too small, Specify at least 160k`, then open `/etc/cassandra/cassandra-env.sh` and modify Line 154 from `JVM_OPTS="$JVM_OPTS -Xss128k"` to `JVM_OPTS="$JVM_OPTS -Xss160k"` and `sudo /etc/init.d/cassandra start`.
+Cassandra has failed to start. On Ubuntu 12.04 using [the automated installation script](https://github.com/thetrentus/Reddit-Test/wiki/reddit-install-script-for-Ubuntu) this is due to an inadequate stack size in OpenJDK for Cassandra. Confirm by running `cassandra -f`. If you get `The stack size specified is too small, Specify at least 160k`, then open `/etc/cassandra/cassandra-env.sh` and modify Line 154 from `JVM_OPTS="$JVM_OPTS -Xss128k"` to `JVM_OPTS="$JVM_OPTS -Xss160k"` and `sudo /etc/init.d/cassandra start`.
 
 ### How can I figure out which part of the system is broken?
 
@@ -68,7 +68,7 @@ postgres$ createuser -P reddit
 
 ### Do I need to use S3 to run reddit?
 
-No, using Amazon S3 is optional. The default install executed by the install script uses a local nginx to host thumbnails and subreddit images. See the `media_provider` option in the configuration and the [`r2/lib/providers/media`](https://github.com/reddit/reddit/blob/master/r2/r2/lib/providers/media) directory in the source.
+No, using Amazon S3 is optional. The default install executed by the install script uses a local nginx to host thumbnails and subreddit images. See the `media_provider` option in the configuration and the [`r2/lib/providers/media`](https://github.com/thetrentus/Reddit-Test/blob/master/r2/r2/lib/providers/media) directory in the source.
 
 ### What is the administrator account?
 
@@ -80,7 +80,7 @@ Most browsers won't deal with cookies from a domain that doesn't contain dots. F
 
 ### How do I create a subreddit?
 
-By default, the link to the form for subreddit creation is hidden for accounts newer than 30 days. This was done because a large number of new users were confused about what creating a reddit meant and would use the form to try and post links. The form can be accessed at any time by going to `/subreddits/create`. It's also possible to configure the minimum age an account must have to be able to see the link by tweaking the [`min_membership_create_community`](https://github.com/reddit/reddit/blob/master/r2/example.ini#L399) property. Setting this value to 0 will allow all users to see the link.
+By default, the link to the form for subreddit creation is hidden for accounts newer than 30 days. This was done because a large number of new users were confused about what creating a reddit meant and would use the form to try and post links. The form can be accessed at any time by going to `/subreddits/create`. It's also possible to configure the minimum age an account must have to be able to see the link by tweaking the [`min_membership_create_community`](https://github.com/thetrentus/Reddit-Test/blob/master/r2/example.ini#L399) property. Setting this value to 0 will allow all users to see the link.
 
 ### How do I make subreddits show up in the top bar?
 
