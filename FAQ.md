@@ -2,7 +2,7 @@
 
 ### Under what license is reddit released?
 
-The CPAL. See <https://github.com/reddit/reddit/blob/master/LICENSE>
+The CPAL. See <https://github.com/thetrentus/Reddit-Test/blob/master/LICENSE>
 
 ### Is this all of the code?
 
