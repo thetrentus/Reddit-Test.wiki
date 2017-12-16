@@ -1,5 +1,17 @@
 The reddit install script is a bash script designed for use on Ubuntu Linux. It is supported on Ubuntu 14.04 (Trusty Tahr). The script will install the majority of the reddit stack from scratch. ***Don't run this on a production system or anything with valuable data. We recommend using a dedicated environment (such as a VM) with at least 4GB of RAM***
 
+## Initial server setup
+1. Run the server setup as from the iso. No LVM for the hard drive and only install the openssh server.
+2. SSH into the server
+3. Run the commands below
+```bash
+sudo addgroup redditgrp
+sudo adduser --home /home/redditusr redditusr
+sudo adduser redditusr redditgrp
+sudo usermod -aG sudo redditusr
+```
+4. Log out and log back into your server as redditusr
+
 ## Usage
 1. Get the [latest version of the install script](https://github.com/thetrentus/Reddit-Test/blob/master/install-reddit.sh).
 2. Run the script. (It doesn't need to be invoked as root, but it'll ask for `sudo` as it runs)
@@ -9,10 +21,10 @@ $ wget https://raw.github.com/thetrentus/Reddit-Test/master/install-reddit.sh
 $ chmod +x install-reddit.sh
 $ sudo ./install-reddit.sh
 ```
+3. Say no after the script downloads the initial files
+4. Run `sudo install/install.cfg` and set `REDDIT_DOMAIN` to `REDDIT_DOMAIN=${REDDIT_DOMAIN:-myipor.domain}` where myipor.domain is your server IP address or configured domain name.
 
-_Read the instructions that this script prints_, making sure that the pre-defined environmental variables are set properly.  
-
-This script will download the installer and config from [the reddit github repository](https://github.com/thetrentus/Reddit-Test/tree/master/install).  The downloaded config (`install/install.cfg`) and the main installer script (`install/reddit.sh`) that come with running that command have got some helpful information that can prevent common issues. 
+This script will download the installer and config from [the reddit github repository](https://github.com/thetrentus/Reddit-Test/tree/master/install).  
 
 Reddit is now available and listening on port 80.  Resolving to the appropriate domain name is beyond the scope of this document, but the easiest thing is probably editing `/etc/hosts` on the host machine.  If you used the default domain and have name resolution working correctly, try going to http://reddit.local/
 
