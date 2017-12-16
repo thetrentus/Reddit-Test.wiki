@@ -23,8 +23,9 @@ $ sudo ./install-reddit.sh
 ```
 3. Say no after the script downloads the initial files
 4. Run `sudo install/install.cfg` and set `REDDIT_DOMAIN` to `REDDIT_DOMAIN=${REDDIT_DOMAIN:-myipor.domain}` where myipor.domain is your server IP address or configured domain name.
+5. Run `sudo ./install-reddit.sh` again and say yes. 
 
-This script will download the installer and config from [the reddit github repository](https://github.com/thetrentus/Reddit-Test/tree/master/install).  
+This script will download the installer and config from [the reddit github repository](https://github.com/thetrentus/Reddit-Test/tree/master/install). After step 5 the system will automatically setup reddit.
 
 Reddit is now available and listening on port 80.  Resolving to the appropriate domain name is beyond the scope of this document, but the easiest thing is probably editing `/etc/hosts` on the host machine.  If you used the default domain and have name resolution working correctly, try going to http://reddit.local/
 
