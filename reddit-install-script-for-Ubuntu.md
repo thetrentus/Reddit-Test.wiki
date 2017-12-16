@@ -5,10 +5,10 @@ The reddit install script is a bash script designed for use on Ubuntu Linux. It 
 2. SSH into the server
 3. Run the commands below
 ```bash
-sudo addgroup redditgrp
-sudo adduser --home /home/redditusr redditusr
-sudo adduser redditusr redditgrp
-sudo usermod -aG sudo redditusr
+$ sudo addgroup redditgrp
+$ sudo adduser --home /home/redditusr redditusr
+$ sudo adduser redditusr redditgrp
+$ sudo usermod -aG sudo redditusr
 ```
 4. Log out and log back into your server as redditusr
 
