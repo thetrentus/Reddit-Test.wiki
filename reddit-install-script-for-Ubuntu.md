@@ -1,7 +1,7 @@
 The reddit install script is a bash script designed for use on Ubuntu Linux. It is supported on Ubuntu 14.04 (Trusty Tahr). The script will install the majority of the reddit stack from scratch. ***Don't run this on a production system or anything with valuable data. We recommend using a dedicated environment (such as a VM) with at least 4GB of RAM***
 
 ## Initial server setup
-1. Run the server setup as from the iso. No LVM for the hard drive and only install the openssh server.
+1. Run the server setup as from the .ISO. No LVM for the hard drive and only install the openssh server.
 2. SSH into the server
 3. Run the commands below
 ```bash
